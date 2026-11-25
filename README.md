@@ -33,10 +33,22 @@ npm run build    # production-сборка
   улицу Балауса в с. Караой (geo-id `70030076311623581`, координаты 43.52089, 76.83115).
 - Если у сада появится карточка в 2GIS — впишите её id в `twoGisFirmId`.
 - Интерактивная карта 2GIS MapGL включается ключом (бесплатно на https://dev.2gis.com):
-  переменная окружения `NEXT_PUBLIC_2GIS_KEY` (локально в `.env.local`, на Vercel — в Settings → Environment Variables).
+  переменная окружения `NEXT_PUBLIC_2GIS_KEY` (локально в `.env.local`, для GitHub Pages — секрет репозитория `NEXT_PUBLIC_2GIS_KEY` в Settings → Secrets and variables → Actions).
   Без ключа показывается схема с меткой и адресом.
 
-## Деплой на Vercel
+## Деплой на GitHub Pages
 
-Импортируйте папку как проект Next.js — настройки по умолчанию. По желанию задайте
-`NEXT_PUBLIC_SITE_URL` (для canonical/OG) и `NEXT_PUBLIC_2GIS_KEY`.
+Сайт: https://cpio1.github.io/balazhan-doskids-kindergarten/
+
+Каждый `git push` в ветку `main` запускает `.github/workflows/deploy.yml`: статическая сборка
+(`GITHUB_PAGES=true npm run build` → папка `out`) и публикация на GitHub Pages.
+
+```bash
+git add .
+git commit -m "Update website"
+git push
+```
+
+Проверить сборку для Pages локально: `GITHUB_PAGES=true npm run build` (результат — в `out/`).
+Пути к файлам из `public` (фото, документы) получают префикс `/balazhan-doskids-kindergarten`
+автоматически через `withBasePath()` из `src/lib/paths.ts`.

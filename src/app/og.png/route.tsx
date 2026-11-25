@@ -2,13 +2,20 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "«Балажан» бөбекжай-балабақшасы — Қараой ауылы";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+import { ogImage } from "@/lib/og";
+
+/**
+ * Картинка для соцсетей (Open Graph), /og.png.
+ * Рендерится один раз при сборке и сохраняется как обычный PNG-файл —
+ * так GitHub Pages отдаёт её с правильным типом image/png.
+ */
+export const dynamic = "force-static";
+
+const size = { width: ogImage.width, height: ogImage.height };
 
 const unbounded = await readFile(join(process.cwd(), "assets/Unbounded-SemiBold.ttf"));
 
-export default async function Image() {
+export async function GET() {
   const chips = ["5 топ", "1,6–6 жас", "Күніне 4 рет ас", "Қазақ тілінде"];
   const colors = ["#fff4c9", "#e4f4fd", "#ffeadf", "#e5f6e4"];
   return new ImageResponse(

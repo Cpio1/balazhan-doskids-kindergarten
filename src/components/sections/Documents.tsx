@@ -2,6 +2,7 @@
 
 import { documents } from "@/lib/documents";
 import { useLang } from "@/lib/i18n";
+import { withBasePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 import { delay } from "@/lib/ui";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,7 +31,7 @@ export function Documents() {
               {documents.map((doc, i) => (
                 <li key={doc.url} data-reveal style={delay(i * 60)}>
                   <a
-                    href={doc.url}
+                    href={withBasePath(doc.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex h-full min-h-16 items-center gap-3.5 rounded-2xl bg-cream p-4 ring-1 ring-line transition-colors hover:bg-sun-soft"

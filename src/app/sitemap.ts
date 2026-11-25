@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/paths";
+
+// Генерируется один раз при сборке (совместимо с output: "export")
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-  return [{ url: `${base}/`, changeFrequency: "monthly", priority: 1 }];
+  return [{ url: `${siteUrl}/`, changeFrequency: "monthly", priority: 1 }];
 }

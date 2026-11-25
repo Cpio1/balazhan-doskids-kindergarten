@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito, Unbounded } from "next/font/google";
 import { kk } from "@/lib/i18n/kk";
+import { ogImage } from "@/lib/og";
+import { siteUrl } from "@/lib/paths";
 import "./globals.css";
 
 // cyrillic-ext обязателен для казахских букв Ә Ғ Қ Ң Ө Ұ Ү Һ І
@@ -18,14 +20,9 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // Со слешем в конце, чтобы относительные пути не отбрасывали basePath
+  metadataBase: new URL(`${siteUrl}/`),
   title: kk.meta.title,
   description: kk.meta.description,
   applicationName: "Балажан",
@@ -49,8 +46,9 @@ export const metadata: Metadata = {
     alternateLocale: ["ru_RU"],
     type: "website",
     url: "/",
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: kk.meta.title, description: kk.meta.description },
+  twitter: { card: "summary_large_image", title: kk.meta.title, description: kk.meta.description, images: [ogImage.url] },
   robots: { index: true, follow: true },
 };
 
