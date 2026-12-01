@@ -8,9 +8,22 @@ import { withBasePath } from "@/lib/paths";
  *
  * `src` уже содержит basePath (для GitHub Pages) — компоненты используют его как есть.
  */
-export type Photo = { name: string; src: string; width: number; height: number };
+export type Photo = {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+  /** Крошечная размытая копия (data:URL) — показывается, пока грузится фото. */
+  blur?: string;
+};
 
-const withPrefix = (p: Photo): Photo => ({ ...p, src: withBasePath(p.src) });
+const withPrefix = ({ name, src, width, height, blur }: Photo): Photo => ({
+  name,
+  src: withBasePath(src),
+  width,
+  height,
+  blur,
+});
 
 const hero = manifest.hero as Photo | null;
 export const heroPhoto = hero ? withPrefix(hero) : null;

@@ -7,7 +7,10 @@ import type { Photo } from "@/lib/media";
 import { useLang } from "@/lib/i18n";
 import { ChevronLeft, ChevronRight, CloseIcon } from "@/components/ui/Icons";
 
-/** Полноэкранный просмотр фото: клавиши ←/→/Esc, свайпы, фокус внутри окна. */
+/**
+ * Полноэкранный просмотр фото: клавиши ←/→/Esc, свайпы, миниатюры,
+ * плавная смена кадра, соседние фото загружаются заранее.
+ */
 export function Lightbox({
   photos,
   index,
@@ -24,8 +27,10 @@ export function Lightbox({
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
   const total = photos.length;
   const photo = photos[index];
+  const neighbours = total > 1 ? [photos[(index + 1) % total], photos[(index - 1 + total) % total]] : [];
 
   const go = useCallback((dir: 1 | -1) => onChange((index + dir + total) % total), [index, total, onChange]);
 
@@ -62,6 +67,12 @@ export function Lightbox({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go, onClose]);
+
+  // Активная миниатюра всегда видна в ленте
+  useEffect(() => {
+    const el = thumbsRef.current?.children[index] as HTMLElement | undefined;
+    el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }, [index]);
 
   if (!photo) return null;
 
@@ -110,8 +121,17 @@ export function Lightbox({
             fill
             sizes="100vw"
             quality={80}
-            className="object-contain"
+            placeholder={photo.blur ? "blur" : "empty"}
+            blurDataURL={photo.blur}
+            className="animate-lightbox-in object-contain"
           />
+        </div>
+
+        {/* соседние фото грузятся заранее — листание без ожидания */}
+        <div aria-hidden className="pointer-events-none absolute size-px overflow-hidden opacity-0">
+          {neighbours.map((p) => (
+            <Image key={p.src} src={p.src} alt="" fill sizes="100vw" quality={80} loading="eager" />
+          ))}
         </div>
 
         {total > 1 ? (
@@ -135,6 +155,29 @@ export function Lightbox({
           </>
         ) : null}
       </div>
+
+      {/* миниатюры (планшет и компьютер) */}
+      {total > 1 ? (
+        <div
+          ref={thumbsRef}
+          className="no-scrollbar mx-auto hidden max-w-full gap-2 overflow-x-auto px-6 pt-2 pb-4 sm:flex"
+        >
+          {photos.map((p, i) => (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => onChange(i)}
+              aria-label={`${g.open}: ${i + 1}`}
+              aria-current={i === index}
+              className={`relative h-14 w-11 shrink-0 overflow-hidden rounded-lg transition-[opacity,box-shadow,transform] duration-200 ${
+                i === index ? "scale-105 opacity-100 ring-2 ring-sun" : "opacity-50 hover:opacity-90"
+              }`}
+            >
+              <Image src={p.src} alt="" fill sizes="96px" quality={70} className="object-cover" />
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {/* нижняя панель на телефоне */}
       {total > 1 ? (

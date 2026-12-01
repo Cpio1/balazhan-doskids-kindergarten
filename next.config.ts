@@ -31,8 +31,10 @@ const nextConfig: NextConfig = {
       process.env.NEXT_PUBLIC_SITE_URL ?? (isGithubPages ? productionUrl : ""),
   },
   images: {
-    // На GitHub Pages нет сервера оптимизации изображений
-    unoptimized: isGithubPages,
+    // На GitHub Pages нет сервера оптимизации изображений: next/image берёт
+    // заранее созданные WebP-копии (scripts/media-manifest.mjs) через свой загрузчик.
+    // Локально (next dev / next start) работает стандартная оптимизация Next.js.
+    ...(isGithubPages ? { loader: "custom" as const, loaderFile: "./src/lib/image-loader.ts" } : {}),
     // AVIF для поддерживающих браузеров, иначе WebP
     formats: ["image/avif", "image/webp"],
     qualities: [70, 80],

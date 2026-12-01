@@ -85,6 +85,8 @@ export function Hero({ photo }: { photo: Photo | null }) {
                 priority
                 sizes="(min-width: 1024px) 560px, (min-width: 640px) 540px, 94vw"
                 quality={80}
+                placeholder={photo.blur ? "blur" : "empty"}
+                blurDataURL={photo.blur}
                 className="object-cover"
               />
             ) : (
