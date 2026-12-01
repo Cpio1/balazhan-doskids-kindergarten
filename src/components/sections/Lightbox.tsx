@@ -160,7 +160,7 @@ export function Lightbox({
       {total > 1 ? (
         <div
           ref={thumbsRef}
-          className="no-scrollbar mx-auto hidden max-w-full gap-2 overflow-x-auto px-6 pt-2 pb-4 sm:flex"
+          className="no-scrollbar mx-auto hidden w-fit max-w-full gap-2 overflow-x-auto px-6 pt-2 pb-4 sm:flex"
         >
           {photos.map((p, i) => (
             <button

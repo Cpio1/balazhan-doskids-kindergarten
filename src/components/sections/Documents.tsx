@@ -1,6 +1,6 @@
 "use client";
 
-import { documents } from "@/lib/documents";
+import { documents, documentsFolder } from "@/lib/documents";
 import { useLang } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { site } from "@/lib/site";
@@ -12,8 +12,9 @@ import { Dots } from "@/components/decor/Shapes";
 const cardTones = ["bg-sun-soft text-sun-deep", "bg-sky-soft text-sky-deep", "bg-peach-soft text-peach-deep", "bg-leaf-soft text-leaf-deep"];
 
 /**
- * Документы детского сада. Список задаётся в src/lib/documents.ts.
- * Пока он пуст — показывается аккуратная заглушка без выдуманных ссылок.
+ * Документы детского сада (src/lib/documents.ts).
+ * Если отдельные документы не перечислены — показывается карточка,
+ * ведущая в общую папку Google Drive (открывается в новой вкладке).
  */
 export function Documents() {
   const { t, lang } = useLang();
@@ -50,26 +51,42 @@ export function Documents() {
               ))}
             </ul>
           ) : (
-            <div data-reveal className="mt-7 flex flex-col gap-5 rounded-[1.5rem] border-2 border-dashed border-line bg-cream p-5 sm:flex-row sm:items-center sm:p-6 lg:mt-0">
-              {/* стопка «папок» */}
-              <div aria-hidden className="relative mx-auto h-20 w-24 shrink-0 sm:mx-0">
-                <span className="absolute inset-x-3 top-0 h-16 -rotate-6 rounded-xl bg-sky-soft ring-2 ring-white" />
-                <span className="absolute inset-x-1.5 top-2 h-16 rotate-3 rounded-xl bg-peach-soft ring-2 ring-white" />
-                <span className="absolute inset-x-0 top-4 grid h-16 place-items-center rounded-xl bg-sun ring-2 ring-white">
-                  <FileIcon className="size-7 text-ink" />
-                </span>
-              </div>
-              <div className="text-center sm:text-left">
-                <h3 className="text-[1.15rem] leading-tight font-bold text-ink sm:text-[1.3rem]">{d.emptyTitle}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{d.emptyText}</p>
-                <a
-                  href={`tel:${site.phones[0].tel}`}
-                  className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-sky-deep"
-                >
-                  <PhoneIcon className="size-[18px]" />
-                  {d.emptyCta}
+            <div className="mt-7 min-w-0 lg:mt-0">
+              <a
+                href={documentsFolder.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-reveal
+                className="group relative flex flex-col items-center gap-5 overflow-hidden rounded-[1.5rem] bg-cream p-5 ring-1 ring-line transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-sun-soft hover:shadow-pop sm:flex-row sm:items-center sm:p-6"
+              >
+                {/* стопка «папок» */}
+                <div aria-hidden className="relative h-20 w-24 shrink-0 transition-transform duration-300 group-hover:-rotate-3">
+                  <span className="absolute inset-x-3 top-0 h-16 -rotate-6 rounded-xl bg-sky-soft ring-2 ring-white" />
+                  <span className="absolute inset-x-1.5 top-2 h-16 rotate-3 rounded-xl bg-peach-soft ring-2 ring-white" />
+                  <span className="absolute inset-x-0 top-4 grid h-16 place-items-center rounded-xl bg-sun ring-2 ring-white">
+                    <FileIcon className="size-7 text-ink" />
+                  </span>
+                </div>
+                <div className="min-w-0 flex-1 text-center sm:text-left">
+                  <p className="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[12px] font-extrabold tracking-wide text-sky-deep ring-1 ring-line">
+                    {d.sources["google-drive"]}
+                  </p>
+                  <h3 className="mt-2 text-[1.15rem] leading-tight font-bold text-ink sm:text-[1.3rem]">{d.folderTitle}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{d.folderText}</p>
+                  <span className="mt-4 inline-flex min-h-12 max-w-full items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-bold text-white transition-colors group-hover:bg-sky-deep">
+                    <span className="truncate">{d.folderCta}</span>
+                    <ExternalIcon className="size-[18px] shrink-0" />
+                  </span>
+                  <span className="sr-only"> ({d.folderNote})</span>
+                </div>
+              </a>
+              <p className="mt-3 text-center text-[14px] font-semibold text-ink-soft sm:text-left">
+                {d.questions}{" "}
+                <a href={`tel:${site.phones[0].tel}`} className="inline-flex items-center gap-1 font-bold whitespace-nowrap text-ink underline-offset-4 hover:underline">
+                  <PhoneIcon className="size-4" />
+                  {site.phones[0].display}
                 </a>
-              </div>
+              </p>
             </div>
           )}
         </div>

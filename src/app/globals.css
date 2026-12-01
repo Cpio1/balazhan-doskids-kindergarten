@@ -90,6 +90,49 @@
 }
 
 /* Отступ при переходе по якорю: учитываем фиксированную шапку */
+/*
+ * Компактная сетка галереи: высота рядов подбирается так, чтобы заголовок,
+ * видимые фото и кнопка «Показать ещё» поместились в один экран
+ * (за вычетом фиксированной шапки). Плитка не выше своей ширины;
+ * на очень низких экранах — минимальная высота и обычная прокрутка.
+ *   --chrome — высота шапки + заголовка раздела + кнопки
+ */
+@layer components {
+  .gallery-grid {
+    --screen: 100vh;
+    --g: 0.5rem;
+    --cols: 2;
+    --rows: 3;
+    --chrome: 22.5rem;
+    grid-auto-rows: clamp(
+      6rem,
+      min(
+        (var(--screen) - var(--chrome) - (var(--rows) - 1) * var(--g)) / var(--rows),
+        (100cqw - (var(--cols) - 1) * var(--g)) / var(--cols)
+      ),
+      16.5rem
+    );
+  }
+  @supports (height: 100dvh) {
+    .gallery-grid {
+      --screen: 100dvh;
+    }
+  }
+  @media (width >= 40rem) {
+    .gallery-grid {
+      --g: 0.75rem;
+      --cols: 4;
+      --rows: 2;
+      --chrome: 21rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .gallery-grid {
+      --g: 1rem;
+    }
+  }
+}
+
 @utility anchor {
   scroll-margin-top: 5.5rem;
   @media (width >= 64rem) {
