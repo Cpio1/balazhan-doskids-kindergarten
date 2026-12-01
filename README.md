@@ -38,7 +38,7 @@ npm run build    # production-сборка
 
 ## Деплой на GitHub Pages
 
-Сайт: https://cpio1.github.io/balazhan-doskids-kindergarten/
+Сайт: https://doskids.edu.kz/ (GitHub Pages с собственным доменом; в Settings → Pages → Source выбрано «GitHub Actions», Custom domain — `doskids.edu.kz`).
 
 Каждый `git push` в ветку `main` запускает `.github/workflows/deploy.yml`: статическая сборка
 (`GITHUB_PAGES=true npm run build` → папка `out`) и публикация на GitHub Pages.
@@ -49,6 +49,9 @@ git commit -m "Update website"
 git push
 ```
 
-Проверить сборку для Pages локально: `GITHUB_PAGES=true npm run build` (результат — в `out/`).
-Пути к файлам из `public` (фото, документы) получают префикс `/balazhan-doskids-kindergarten`
+Проверить сборку для Pages локально:
+`GITHUB_PAGES=true NEXT_PUBLIC_SITE_URL=https://doskids.edu.kz npm run build` (результат — в `out/`).
+Сайт работает с корня домена, basePath пустой. Для публикации в подкаталоге
+(например, `https://cpio1.github.io/balazhan-doskids-kindergarten/`) задайте при сборке
+`BASE_PATH=/balazhan-doskids-kindergarten` — пути к файлам из `public` получат префикс
 автоматически через `withBasePath()` из `src/lib/paths.ts`.

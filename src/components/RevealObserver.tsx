@@ -5,6 +5,8 @@ import { useEffect } from "react";
 /** Плавно показывает элементы с атрибутом data-reveal при прокрутке. */
 export function RevealObserver() {
   useEffect(() => {
+    // Сигнал страховочному скрипту в layout.tsx: анимации работают, класс .js не снимать
+    document.documentElement.classList.add("reveal-ready");
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));

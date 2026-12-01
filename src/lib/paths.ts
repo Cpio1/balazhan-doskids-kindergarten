@@ -1,6 +1,6 @@
 /**
- * Префикс публикации (basePath). На GitHub Pages — "/balazhan-doskids-kindergarten",
- * локально — "". Задаётся в next.config.ts.
+ * Префикс публикации (basePath). Для https://doskids.edu.kz/ и локально — "".
+ * Задаётся в next.config.ts (переменная BASE_PATH при сборке).
  */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

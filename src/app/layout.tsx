@@ -64,8 +64,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="kk" className={`${nunito.variable} ${unbounded.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Анимации появления включаются только при работающем JS */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Анимации появления включаются только при работающем JS.
+            Страховка: если скрипты Next.js не загрузились и RevealObserver
+            не запустился за 3 с — снимаем класс, и контент становится видимым. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){d.classList.add('js');setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.remove('js')},3000)})(document.documentElement)",
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>
